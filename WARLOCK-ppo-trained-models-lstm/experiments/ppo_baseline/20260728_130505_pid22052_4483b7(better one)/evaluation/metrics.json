@@ -1,0 +1,22 @@
+{
+    "total_return": -0.027427700878503325,
+    "annualized_return": -0.038821483937324985,
+    "cagr": -0.038821483937324985,
+    "annualized_volatility": 0.07489539942968507,
+    "sharpe_ratio": -0.49118864848457855,
+    "sortino_ratio": -0.006356466093252236,
+    "calmar_ratio": -0.6185657610425978,
+    "max_drawdown": 0.06276047977807736,
+    "average_drawdown": 0.011087947795410209,
+    "longest_drawdown": 3284,
+    "final_capital": 9725.437293098024,
+    "peak_capital": 10137.112084990873,
+    "minimum_capital": 9497.946007414248,
+    "number_of_trades": 397,
+    "number_of_closing_trades": 109,
+    "win_rate": 0.43119266055045874,
+    "average_win": 35.335664524852,
+    "average_loss": 27.656032597330622,
+    "profit_factor": 0.9685667434711953,
+    "expectancy": -0.49447512262802107
+}
