@@ -116,25 +116,42 @@ class CheckpointEvaluator:
             "sharpe_ratio",
             ascending=False,
         ).iloc[0]
+        
+        best_step = int(best["checkpoint"])
+        
+        best_model = (
+    self._checkpoint_dir
+    / f"checkpoint_{best_step}_steps.zip"
+        )
+        best_vec = (
+    self._checkpoint_dir
+    / f"checkpoint_vecnormalize_{best_step}_steps.pkl"
+    )
+        Evaluator(
+    experiment_directory=self._experiment,
+    model_path=best_model,
+    vecnormalize_path=best_vec,
+).evaluate()
+
+        
+        logger.success("FINAL MODEL PERFORMANCE")
+
 
         logger.success(
-            "Best checkpoint: {}",
-            int(best["checkpoint"]),
-        )
+    "Sharpe Ratio   : {:.4f}",
+    best["sharpe_ratio"],
+)
 
         logger.success(
-            "Sharpe: {:.4f}",
-            best["sharpe_ratio"],
-        )
+    "Total Return   : {:.2%}",
+    best["total_return"],
+)
 
         logger.success(
-            "Return: {:.2%}",
-            best["total_return"],
-        )
+    "Profit Factor  : {:.4f}",
+    best["profit_factor"],
+)
 
-        logger.success(
-            "Profit Factor: {:.4f}",
-            best["profit_factor"],
-        )
+        
 
         return summary
